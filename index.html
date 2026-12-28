@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pantry First</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pantry.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Pantry First</h1>
+      <p>See what to use before your next grocery trip.</p>
+    </header>
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Add an ingredient</h2>
+      <form id="entry-form">
+        <div class="fields">
+          <label>Ingredient <input name="name" maxlength="80" required placeholder="e.g. Spinach"></label>
+          <label>Quantity (optional) <input name="quantity" maxlength="40" placeholder="e.g. 1 bag"></label>
+          <label>Reminder date <input name="date" type="date" required></label>
+        </div>
+        <div class="actions">
+          <button id="save">Add ingredient</button>
+          <button id="cancel" type="button" class="secondary" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <noscript>Enable JavaScript to use the inventory.</noscript>
+    </section>
+    <p id="message" role="status"></p>
+    <p id="storage-warning" role="alert" hidden></p>
+    <section aria-labelledby="inventory-title">
+      <div class="section-heading">
+        <h2 id="inventory-title" tabindex="-1">Use first</h2>
+        <button id="demo" type="button" class="secondary">Load demo</button>
+      </div>
+      <p id="summary"></p>
+      <ul id="inventory"></ul>
+    </section>
+    <footer>Dates are planning reminders. Inventory is stored in this browser when local storage is available.</footer>
+  </main>
+</body>
+</html>

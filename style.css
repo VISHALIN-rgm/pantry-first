@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #202d25;
+  background: #f4f3ea;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 55rem); margin: 3rem auto; }
+header { border-bottom: 1px solid #c4cabe; margin-bottom: 1.5rem; padding-bottom: 1rem; }
+h1 { font-family: Georgia, serif; font-size: clamp(3rem, 9vw, 5rem); letter-spacing: -.055em; margin: 0; }
+h2 { font-size: 1.35rem; margin: 0; }
+p { line-height: 1.5; }
+header p { margin: .5rem 0 0; }
+.panel, li { background: #fffef9; border: 1px solid #d4d8cc; border-radius: 1rem; padding: 1.25rem; }
+.fields { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: .8rem; margin: 1rem 0; }
+label { display: grid; gap: .4rem; font-weight: 650; }
+input, button { font: inherit; min-height: 2.75rem; border-radius: .5rem; }
+input { min-width: 0; width: 100%; background: #fff; color: inherit; border: 1px solid #858e82; padding: .5rem .65rem; }
+button { cursor: pointer; background: #264e3b; color: white; border: 1px solid #264e3b; font-weight: 650; padding: .45rem .8rem; }
+button:hover { filter: brightness(.92); }
+.secondary { background: #fffef9; color: #264e3b; }
+:focus-visible { outline: 3px solid #2861a3; outline-offset: 3px; }
+.actions, .section-heading { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.section-heading { justify-content: space-between; }
+#message:empty { display: none; }
+#storage-warning { color: #8c2720; font-weight: 650; }
+#inventory { padding: 0; list-style: none; display: grid; gap: .65rem; }
+li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .75rem; }
+.item strong, .item span { display: block; overflow-wrap: anywhere; }
+.item span, footer { font-size: .9rem; color: #4a574f; }
+.status { border-radius: 1rem; padding: .35rem .65rem; font-size: .86rem; font-weight: 650; background: #e7ede2; }
+.status.past { background: #fce3dd; color: #832b23; }
+.status.soon { background: #f7e8bd; color: #624300; }
+footer { margin-top: 2rem; }
+@media (max-width: 650px) {
+  main { margin-top: 1.5rem; }
+  .fields { grid-template-columns: 1fr; }
+  li { grid-template-columns: 1fr auto; }
+  li .actions { grid-column: 1 / -1; }
+}
