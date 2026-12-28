@@ -54,7 +54,13 @@
         throw new Error("Invalid inventory entry.");
       }
       ids.add(entry.id);
-      return { id: entry.id, ...validateEntry(entry) };
+      const clean = { id: entry.id, ...validateEntry(entry) };
+      if (entry.outcome === undefined && entry.closedOn === undefined) return clean;
+      if (!["used", "discarded"].includes(entry.outcome) ||
+          !Number.isFinite(calendarDay(entry.closedOn))) {
+        throw new Error("Invalid inventory history.");
+      }
+      return { ...clean, outcome: entry.outcome, closedOn: entry.closedOn };
     });
   }
 

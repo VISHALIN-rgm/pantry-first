@@ -38,3 +38,7 @@ Added a GitHub Actions workflow to run tests and package the project on pushes, 
 - Codex shell tools ran Node, Git, tests, and packaging commands. The in-app browser checked GitHub access.
 - No subagents or separate models were used. All inventory examples are fictional. The project uses no application credentials or external services.
 - The first commit records the project start. The workshop date was not provided, so eligibility within the one-month window could not be verified.
+
+## Everyday-use update
+
+Added used and discarded history with a restore action. Existing inventory records remain readable. Ran seven passing tests, including a regression test for mixed active and historical entries.

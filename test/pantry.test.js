@@ -48,3 +48,13 @@ test("reads saved inventory and rejects malformed data and duplicate IDs", () =>
     assert.throws(() => decodeInventory(raw));
   }
 });
+
+test("round-trips used and discarded entries alongside older inventory", () => {
+  const archived = [
+    { ...example, id: "two", outcome: "used", closedOn: "2028-03-01" },
+    { ...example, id: "three", outcome: "discarded", closedOn: "2028-03-02" }
+  ];
+  assert.deepEqual(decodeInventory(JSON.stringify([example, ...archived])), [example, ...archived]);
+  assert.throws(() => decodeInventory(JSON.stringify([{ ...example, outcome: "used" }])), /history/);
+  assert.throws(() => decodeInventory(JSON.stringify([{ ...example, closedOn: "2028-03-01" }])), /history/);
+});

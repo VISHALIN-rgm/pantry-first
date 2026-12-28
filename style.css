@@ -26,7 +26,7 @@ button:hover { filter: brightness(.92); }
 .section-heading { justify-content: space-between; }
 #message:empty { display: none; }
 #storage-warning { color: #8c2720; font-weight: 650; }
-#inventory { padding: 0; list-style: none; display: grid; gap: .65rem; }
+#inventory, #history { padding: 0; list-style: none; display: grid; gap: .65rem; }
 li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .75rem; }
 .item strong, .item span { display: block; overflow-wrap: anywhere; }
 .item span, footer { font-size: .9rem; color: #4a574f; }
@@ -34,7 +34,9 @@ li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; g
 .status.past { background: #fce3dd; color: #832b23; }
 .status.soon { background: #f7e8bd; color: #624300; }
 footer { margin-top: 2rem; }
-@media (max-width: 650px) {
+#history li { grid-template-columns: minmax(0, 1fr) auto; }
+section[aria-labelledby="history-title"] { border-top: 1px solid #c4cabe; padding-top: 1.25rem; margin-top: 2rem; }
+@media (max-width: 760px) {
   main { margin-top: 1.5rem; }
   .fields { grid-template-columns: 1fr; }
   li { grid-template-columns: 1fr auto; }

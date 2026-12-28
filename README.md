@@ -26,3 +26,9 @@ No installation or internet connection is required to use the app. Use the same 
 Run `node --test` with Node.js 24 or later. The tests use the built-in runner and require no dependencies. GitHub Actions runs the suite and packages the tracked source as a runnable ZIP on pushes, pull requests, and manual runs.
 
 See [the Codex evidence pack](evidence/CODEX.md) for decisions and verification.
+
+## Use it with your pantry
+
+Add one entry per package or batch you want to track. Use the reminder date to decide what to check before cooking or shopping. Choose **Use up** when an ingredient is finished, **Discard** when you throw it away, or **Remove** to delete an entry you added by mistake. **Restore** moves an entry from history back to your active inventory. Edit the quantity if only part of an ingredient was used.
+
+History stays in the same browser as the inventory. The history counts entries, so a batch counts as one entry regardless of its quantity.
