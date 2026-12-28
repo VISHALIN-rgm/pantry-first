@@ -1,0 +1,22 @@
+name: Test and package
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test
+      - run: git archive --format=zip --prefix=pantry-first/ --output=pantry-first.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pantry-first
+          path: pantry-first.zip
+          if-no-files-found: error
