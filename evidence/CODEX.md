@@ -14,7 +14,7 @@ Implemented the static interface using HTML, CSS, and JavaScript. The entry form
 
 ## Test
 
-Ran six passing tests with Node.js 26.15.1 through the built-in test runner. Coverage includes invalid dates, leap day, date boundaries, priority labels, sorting without mutating input, and malformed saved data. Both browser scripts passed Node syntax checks. The in-app browser blocked direct file URLs, so browser interactions and persistence remain unverified.
+Ran six passing tests with Node.js 26.15.1 through the built-in test runner. Coverage includes invalid dates, leap day, date boundaries, priority labels, sorting without mutating input, and malformed saved data. Both browser scripts passed Node syntax checks. On the deployed site, Codex added a fictional ingredient, reloaded and verified persistence, saved a quantity edit, and removed the test entry.
 
 ## Review
 
@@ -26,11 +26,11 @@ README.md documents the product, offline setup, browser storage behavior, and te
 
 ## Ship
 
-Prepared a tagged v1.0.0 runnable ZIP containing tracked files and a separate Git bundle containing the commit history. To run the release, extract the ZIP and open index.html. Public GitHub publication requires an authenticated GitHub session. No challenge portal submission has been verified.
+Prepared a tagged v1.0.0 runnable ZIP containing tracked files and a separate Git bundle containing the commit history. To run the release, extract the ZIP and open index.html. Pushed main and v1.0.0 to the [public GitHub repository](https://github.com/VISHALIN-rgm/pantry-first). Enabled GitHub Pages from the root of main and verified the [live app](https://vishalin-rgm.github.io/pantry-first/). No challenge portal submission has been verified.
 
 ## Automate
 
-Added a GitHub Actions workflow to run tests and package the project on pushes, pull requests, and manual runs. The underlying commands were exercised locally. A hosted workflow run remains unverified.
+Added a GitHub Actions workflow to run tests and package the project on pushes, pull requests, and manual runs. The underlying commands were exercised locally. The hosted test and package job could not start because GitHub reported an account billing lock. GitHub Pages deployed successfully.
 
 ## Codex capabilities and model
 

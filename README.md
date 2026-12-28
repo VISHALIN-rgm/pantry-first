@@ -1,5 +1,7 @@
 # Pantry First
 
+[Open the live app](https://vishalin-rgm.github.io/pantry-first/)
+
 A household can forget what it already bought, especially when ingredients are out of sight. Pantry First answers one question before cooking or shopping: which ingredients should I use first?
 
 ## Scope
