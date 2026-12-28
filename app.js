@@ -16,6 +16,7 @@ let entries = [];
 let editing = null;
 let raw = null;
 let canOverwrite = true;
+let renderedDate;
 
 function updateFromStorage() {
   try {
@@ -92,6 +93,7 @@ function action(label, name, handler) {
 
 function render() {
   const today = Pantry.localDate();
+  renderedDate = today;
   const rows = [];
   let priority = 0;
   for (const entry of Pantry.ordered(entries)) {
@@ -184,7 +186,9 @@ window.addEventListener("storage", (event) => {
   message.textContent = "Inventory refreshed from browser storage.";
 });
 
-window.addEventListener("focus", render);
+window.addEventListener("focus", () => {
+  if (Pantry.localDate() !== renderedDate) render();
+});
 updateFromStorage();
 resetForm();
 render();
